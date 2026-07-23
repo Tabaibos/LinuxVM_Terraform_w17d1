@@ -1,0 +1,35 @@
+az account show --query id -o tsv  >>> to show subscription_id 
+az account list --output table >>> to show all accounts details that me as an user has access
+
+EVIDENCE
+
+does resource group exists ? >>  az group exists --name rg-mod-lab-vm-joaquim  >> true or false
+az group show --name rg-mod-lab-vm-joaquim
+{
+  "id": "/subscriptions/daf9c53c-7096-4293-9bb1-f7ad8263db1a/resourceGroups/rg-mod-lab-vm-joaquim",
+  "location": "eastus",
+  "managedBy": null,
+  "name": "rg-mod-lab-vm-joaquim",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": {},
+  "type": "Microsoft.Resources/resourceGroups"
+}
+
+#check all resources associated with a resourcegroup
+az resource list --resource-group rg-mod-lab-vm-joaquim --output table
+Name                                                             ResourceGroup          Location    Type                                 Status
+---------------------------------------------------------------  ---------------------  ----------  -----------------------------------  ---------
+vnet-mod-lab                                                     rg-mod-lab-vm-joaquim  eastus      Microsoft.Network/virtualNetworks    Succeeded
+nic-mod-lab                                                      rg-mod-lab-vm-joaquim  eastus      Microsoft.Network/networkInterfaces  Succeeded
+vm-lab-module-joaquim                                            rg-mod-lab-vm-joaquim  eastus      Microsoft.Compute/virtualMachines    Succeeded
+vm-lab-module-joaquim_OsDisk_1_b6f5252353c4482fb748a606152d8f1c  RG-MOD-LAB-VM-JOAQUIM  eastus      Microsoft.Compute/disks              Succeeded
+
+
+or in json without --output table
+
+
+
+##show every detail of vm 
+az vm show   --resource-group rg-mod-lab-vm-joaquim --name vm-lab-module-joaquim   --show-details >> in json, be carefull exposes keys
